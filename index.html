@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="ht">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SENP PAYMENT PRO</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#050914;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;text-align:center;
+ background:#080d19;border-bottom:2px solid #20ed62;
+}
+header h1{color:#20ed62;margin:5px}
+header p{color:#bbb}
+.banner{
+ width:100%;display:block;
+ border-radius:12px;margin-bottom:20px;
+}
+main{max-width:850px;margin:auto;padding:15px}
+h2{text-align:center;color:#20ed62}
+.methods{
+ display:grid;grid-template-columns:1fr 1fr;gap:12px;
+}
+.card{
+ background:#101b2a;padding:18px;
+ border-radius:15px;text-align:center;
+ border:1px solid #333;
+}
+.nat{border-color:#ff8b00}
+.mon{border-color:#008cff}
+.card h2{font-size:22px}
+.nat h2{color:#ff9700}
+.mon h2{color:#159cff}
+.number{font-size:23px;font-weight:bold}
+form{
+ margin-top:25px;padding:20px;
+ background:#101b2a;border:1px solid #20ed62;
+ border-radius:15px;
+}
+input,select,textarea{
+ width:100%;padding:14px;margin:9px 0;
+ border-radius:8px;border:1px solid #536174;
+ background:#07111e;color:white;font-size:15px;
+}
+button{
+ width:100%;padding:16px;margin-top:12px;
+ background:#16b83c;color:white;
+ border:0;border-radius:10px;
+ font-size:17px;font-weight:bold;
+}
+.steps{
+ line-height:2;color:#ddd;
+ padding:15px;
+}
+.notice{
+ background:#27182d;padding:15px;
+ border-radius:10px;color:#ffbaff;
+ margin-top:20px;
+}
+footer{text-align:center;padding:25px;color:#999}
+@media(max-width:500px){
+ .methods{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>👑 SENP PAYMENT PRO</h1>
+<p>SISTÈM PEMAN OFISYÈL</p>
+</header>
+
+<main>
+
+<img src="banner.png" class="banner"
+alt="SENP PAYMENT PRO">
+
+<h2>💳 METÒD PEMAN DISPONIB</h2>
+
+<div class="methods">
+
+<div class="card nat">
+<h2>🟠 NATCASH</h2>
+<p>NON: JUMAINE OSIAS</p>
+<div class="number">55597146</div>
+</div>
+
+<div class="card mon">
+<h2>🔵 MONCASH</h2>
+<p>NON: LITANA OSIAS</p>
+<div class="number">31525147</div>
+</div>
+
+</div>
+
+<form id="paymentForm">
+<h2>📝 ENFÒMASYON KLIYAN AN</h2>
+
+<input id="nom" placeholder="Non konplè ou" required>
+
+<input id="tel" placeholder="Nimewo telefòn ou" required>
+
+<select id="metod" required>
+<option value="">Chwazi metòd peman</option>
+<option>NatCash</option>
+<option>MonCash</option>
+</select>
+
+<input id="montan" type="number"
+placeholder="Montan ou peye an HTG" required>
+
+<input id="transaction"
+placeholder="Nimewo tranzaksyon an" required>
+
+<textarea id="deskripsyon"
+placeholder="Lòt enfòmasyon (opsyonèl)"></textarea>
+
+<button type="submit">
+📲 VOYE PREV PEMAN SOU WHATSAPP
+</button>
+</form>
+
+<h2>⚡ KIJAN LI FONKSYONE?</h2>
+
+<div class="steps">
+1️⃣ Chwazi metòd peman ou.
+
+2️⃣ Fè peman sou nimewo ki parèt la.
+
+3️⃣ Ranpli enfòmasyon ou yo.
+
+4️⃣ Peze bouton WhatsApp la.
+
+5️⃣ Voye foto resi peman ou nan WhatsApp.
+
+6️⃣ Administratè a verifye tranzaksyon an.
+
+7️⃣ Apre verifikasyon, administratè a valide peman an.
+</div>
+
+<div class="notice">
+⚠️ ENPÒTAN!
+
+Pa voye menm peman an plizyè fwa.
+Peman ou a pa valide otomatikman.
+Tann administratè a verifye tranzaksyon an.
+</div>
+
+</main>
+
+<footer>
+© 2026 SENP PAYMENT PRO 👑
+<br>Tout dwa rezève.
+</footer>
+
+<script>
+document.getElementById("paymentForm")
+.addEventListener("submit",function(e){
+ e.preventDefault();
+
+ const nom=document.getElementById("nom").value;
+ const tel=document.getElementById("tel").value;
+ const metod=document.getElementById("metod").value;
+ const montan=document.getElementById("montan").value;
+ const transaction=document.getElementById("transaction").value;
+ const deskripsyon=document.getElementById("deskripsyon").value;
+
+ const mesaj=
+ "BONJOU SENP PAYMENT PRO!%0A"+
+ "Nouvo demann verifikasyon peman.%0A%0A"+
+ "Non: "+encodeURIComponent(nom)+"%0A"+
+ "Telefòn: "+encodeURIComponent(tel)+"%0A"+
+ "Metòd: "+encodeURIComponent(metod)+"%0A"+
+ "Montan: "+encodeURIComponent(montan)+" HTG%0A"+
+ "Tranzaksyon: "+encodeURIComponent(transaction)+"%0A"+
+ "Detay: "+encodeURIComponent(deskripsyon);
+
+ window.open("https://wa.me/50955597146?text="+
+ mesaj,"_blank");
+});
+</script>
+
+</body>
+</html>
