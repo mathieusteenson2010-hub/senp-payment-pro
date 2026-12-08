@@ -1,188 +1,311 @@
+
 <!DOCTYPE html>
 <html lang="ht">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SENP PAYMENT PRO</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SENP TOPUP PAYMENT PRO</title>
 <style>
 *{box-sizing:border-box}
+html{scroll-behavior:smooth}
 body{
- margin:0;background:#050914;color:white;
- font-family:Arial,sans-serif;
+ margin:0;background:#030807;color:white;
+ font-family:Arial,sans-serif
 }
 header{
- padding:20px;text-align:center;
- background:#080d19;border-bottom:2px solid #20ed62;
+ background:#050b08;padding:17px;
+ display:flex;justify-content:space-between;
+ align-items:center;flex-wrap:wrap;
+ border-bottom:1px solid #1b8c36
 }
-header h1{color:#20ed62;margin:5px}
-header p{color:#bbb}
-.banner{
- width:100%;display:block;
- border-radius:12px;margin-bottom:20px;
+.logo{font-size:22px;font-weight:900;color:#35ec53}
+nav{display:flex;gap:8px;flex-wrap:wrap;padding:12px}
+nav a{
+ color:white;text-decoration:none;
+ background:#12251a;padding:11px;
+ border-radius:9px;font-size:12px
 }
-main{max-width:850px;margin:auto;padding:15px}
-h2{text-align:center;color:#20ed62}
-.methods{
- display:grid;grid-template-columns:1fr 1fr;gap:12px;
+.hero{
+ min-height:300px;padding:25px 12px;
+ text-align:center;display:flex;
+ flex-direction:column;justify-content:center;
+ background:linear-gradient(120deg,#061b0c,#00100b,#102d12);
+ border-bottom:2px solid #1bdc43;
+ position:relative;overflow:hidden
+}
+.hero img{
+ width:100%;max-height:320px;
+ object-fit:cover;border-radius:12px
+}
+.hero h1{
+ color:#38ff4f;font-size:34px;
+ text-shadow:0 0 15px #1bff36
+}
+.hero p{font-weight:bold;color:#f6d54d}
+.hero .santas{font-size:43px}
+.features{
+ display:flex;justify-content:center;
+ gap:25px;flex-wrap:wrap;color:#48ed62;
+ padding:15px;font-weight:bold
+}
+h2{
+ text-align:center;color:#37ef56;
+ margin:30px 10px 18px
+}
+.section{padding:12px;max-width:1100px;margin:auto}
+.grid{
+ display:grid;grid-template-columns:repeat(2,1fr);
+ gap:13px
 }
 .card{
- background:#101b2a;padding:18px;
- border-radius:15px;text-align:center;
- border:1px solid #333;
+ background:#101c15;border:1px solid #285b34;
+ border-radius:14px;padding:16px;text-align:center
 }
-.nat{border-color:#ff8b00}
-.mon{border-color:#008cff}
-.card h2{font-size:22px}
-.nat h2{color:#ff9700}
-.mon h2{color:#159cff}
-.number{font-size:23px;font-weight:bold}
-form{
- margin-top:25px;padding:20px;
- background:#101b2a;border:1px solid #20ed62;
- border-radius:15px;
+.picture{
+ height:110px;border-radius:10px;
+ display:flex;align-items:center;justify-content:center;
+ background:linear-gradient(130deg,#092d58,#0878cb);
+ font-size:22px;font-weight:bold
+}
+.card p{color:#c6d3c9}
+button{
+ background:#13b938;color:white;border:0;
+ border-radius:9px;padding:13px;
+ font-weight:bold;cursor:pointer
+}
+.card button{width:100%}
+.payment{
+ display:grid;grid-template-columns:1fr 1fr;
+ gap:14px
+}
+.nat{border:1px solid #ff861b}
+.mon{border:1px solid #168cff}
+.nat h3{color:#ff941d}
+.mon h3{color:#168cff}
+.number{font-size:23px;font-weight:bold;letter-spacing:3px}
+.copy{width:100%;background:#18251d}
+.order,.instructions,.warning{
+ background:#101b14;border:1px solid #278c3b;
+ border-radius:15px;padding:18px;margin:15px 0
 }
 input,select,textarea{
- width:100%;padding:14px;margin:9px 0;
- border-radius:8px;border:1px solid #536174;
- background:#07111e;color:white;font-size:15px;
+ width:100%;padding:14px;margin:8px 0;
+ background:#07110b;color:white;
+ border:1px solid #405345;border-radius:9px;
+ font-size:15px
 }
-button{
- width:100%;padding:16px;margin-top:12px;
- background:#16b83c;color:white;
- border:0;border-radius:10px;
- font-size:17px;font-weight:bold;
+.wa{width:100%;background:#16b93c;font-size:16px}
+.steps{line-height:2.2;color:#ddd}
+.warning{border-color:#e83b3b}
+.warning h3{color:#ff4949}
+footer{
+ text-align:center;padding:25px;
+ background:#080d09;color:#aab9ad;
+ margin-top:25px
 }
-.steps{
- line-height:2;color:#ddd;
- padding:15px;
-}
-.notice{
- background:#27182d;padding:15px;
- border-radius:10px;color:#ffbaff;
- margin-top:20px;
-}
-footer{text-align:center;padding:25px;color:#999}
 @media(max-width:500px){
- .methods{grid-template-columns:1fr}
+ .grid,.payment{grid-template-columns:1fr}
+ .hero h1{font-size:27px}
 }
 </style>
 </head>
 <body>
 
 <header>
-<h1>👑 SENP PAYMENT PRO</h1>
-<p>SISTÈM PEMAN OFISYÈL</p>
+<div class="logo">🛡️ SENP TOPUP PRO</div>
+<div>💎 🎮</div>
 </header>
 
-<main>
+<nav>
+<a href="#home">🏠 AKÈY</a>
+<a href="#topup">🎮 TOPUP</a>
+<a href="#payment">💳 PEMAN</a>
+<a href="#info">📲 KONTAK</a>
+</nav>
 
-<img src="banner.png" class="banner"
-alt="SENP PAYMENT PRO">
+<section class="hero" id="home">
+<img src="banner.png" alt="SENP PAYMENT PRO"
+onerror="this.style.display='none'">
+<div class="santas">🎅 💰 🎅</div>
+<h1>SENP TOPUP<br>PAYMENT PRO</h1>
+<p>SISTÈM TOPUP AK PEMAN</p>
+</section>
 
+<div class="features">
+<span>⚡ RAPID</span>
+<span>🛡️ SEKIRITE</span>
+<span>✅ FYAB</span>
+</div>
+
+<section class="section" id="topup">
+<h2>🎮 JÈT AK DIAMONDS</h2>
+
+<div class="grid">
+<div class="card">
+<div class="picture">🔥 FREE FIRE 💎</div>
+<h3>FREE FIRE</h3>
+<p>Diamonds Top-up</p>
+<button onclick="goOrder()">RECHAJE KOUNYE A ➜</button>
+</div>
+
+<div class="card">
+<div class="picture">💎 DIAMONDS</div>
+<h3>DIAMONDS</h3>
+<p>Plizyè pake disponib</p>
+<button onclick="goOrder()">CHWAZI PAKÈ ➜</button>
+</div>
+</div>
+
+<div class="order" id="order">
+<h2>💎 PASE KÒMAND</h2>
+<input id="uid" placeholder="Antre Free Fire UID ou">
+
+<select id="pack">
+<option>100 Diamonds</option>
+<option>310 Diamonds</option>
+<option>520 Diamonds</option>
+<option>1060 Diamonds</option>
+<option>2180 Diamonds</option>
+</select>
+
+<p>Pri: Sou demann (HTG)</p>
+<button class="wa" onclick="sendOrder()">
+📲 PASE KÒMAND WHATSAPP
+</button>
+</div>
+</section>
+
+<section class="section" id="payment">
 <h2>💳 METÒD PEMAN DISPONIB</h2>
 
-<div class="methods">
-
+<div class="payment">
 <div class="card nat">
-<h2>🟠 NATCASH</h2>
+<h3>🟠 NATCASH</h3>
 <p>NON: JUMAINE OSIAS</p>
 <div class="number">55597146</div>
+<button class="copy" onclick="copyNumber('55597146')">
+📋 KOPIYE NIMEWO
+</button>
 </div>
 
 <div class="card mon">
-<h2>🔵 MONCASH</h2>
+<h3>🔵 MONCASH</h3>
 <p>NON: LITANA OSIAS</p>
 <div class="number">31525147</div>
+<button class="copy" onclick="copyNumber('31525147')">
+📋 KOPIYE NIMEWO
+</button>
+</div>
 </div>
 
-</div>
-
-<form id="paymentForm">
+<div class="order">
 <h2>📝 ENFÒMASYON KLIYAN AN</h2>
 
-<input id="nom" placeholder="Non konplè ou" required>
+<input id="nom" placeholder="Non konplè ou">
+<input id="tel" placeholder="Nimewo telefòn ou">
 
-<input id="tel" placeholder="Nimewo telefòn ou" required>
-
-<select id="metod" required>
+<select id="metod">
 <option value="">Chwazi metòd peman</option>
 <option>NatCash</option>
 <option>MonCash</option>
 </select>
 
 <input id="montan" type="number"
-placeholder="Montan ou peye an HTG" required>
+placeholder="Montan ou peye an HTG">
 
 <input id="transaction"
-placeholder="Nimewo tranzaksyon an" required>
+placeholder="Nimewo tranzaksyon an">
 
-<textarea id="deskripsyon"
+<textarea id="detail"
 placeholder="Lòt enfòmasyon (opsyonèl)"></textarea>
 
-<button type="submit">
-📲 VOYE PREV PEMAN SOU WHATSAPP
+<button class="wa" onclick="sendPayment()">
+📲 VOYE ENFÒMASYON SOU WHATSAPP
 </button>
-</form>
 
+<p style="text-align:center;color:#b8c9bd">
+🔒 Enfòmasyon yo sèvi pou verifye demann peman an.
+</p>
+</div>
+</section>
+
+<section class="section" id="info">
+<div class="instructions">
 <h2>⚡ KIJAN LI FONKSYONE?</h2>
-
 <div class="steps">
-1️⃣ Chwazi metòd peman ou.
-
-2️⃣ Fè peman sou nimewo ki parèt la.
-
-3️⃣ Ranpli enfòmasyon ou yo.
-
-4️⃣ Peze bouton WhatsApp la.
-
-5️⃣ Voye foto resi peman ou nan WhatsApp.
-
-6️⃣ Administratè a verifye tranzaksyon an.
-
+1️⃣ Chwazi metòd peman ou vle itilize.<br>
+2️⃣ Fè peman sou nimewo ki parèt la.<br>
+3️⃣ Ranpli tout enfòmasyon kliyan an.<br>
+4️⃣ Peze bouton WhatsApp la.<br>
+5️⃣ Voye foto resi peman an sou WhatsApp.<br>
+6️⃣ Administratè a verifye tranzaksyon an.<br>
 7️⃣ Apre verifikasyon, administratè a valide peman an.
 </div>
-
-<div class="notice">
-⚠️ ENPÒTAN!
-
-Pa voye menm peman an plizyè fwa.
-Peman ou a pa valide otomatikman.
-Tann administratè a verifye tranzaksyon an.
 </div>
 
-</main>
+<div class="warning">
+<h3>⚠️ ENPÒTAN!</h3>
+<p>• Pa voye menm peman an plizyè fwa.</p>
+<p>• Peman an pa valide otomatikman.</p>
+<p>• Tann administratè a verifye tranzaksyon an.</p>
+<p>• Asire w enfòmasyon ou yo kòrèk.</p>
+</div>
+</section>
 
 <footer>
-© 2026 SENP PAYMENT PRO 👑
-<br>Tout dwa rezève.
+<h3>🛡️ SENP TOPUP PAYMENT PRO</h3>
+<p>💎 FREE FIRE RECHARGE CENTER</p>
+<p>📲 WHATSAPP: +509 55597146</p>
+<p>© 2026 SENP TOPUP. Tout dwa rezève.</p>
 </footer>
 
 <script>
-document.getElementById("paymentForm")
-.addEventListener("submit",function(e){
- e.preventDefault();
+function goOrder(){
+ document.getElementById('order').scrollIntoView();
+}
+function copyNumber(num){
+ if(navigator.clipboard){
+  navigator.clipboard.writeText(num)
+  .then(()=>alert('Nimewo a kopye!'));
+ }else{
+  alert('Nimewo: '+num);
+ }
+}
+function sendOrder(){
+ let uid=document.getElementById('uid').value.trim();
+ let pack=document.getElementById('pack').value;
+ if(!uid){alert('Antre UID ou anvan');return;}
+ let msg='Bonjou SENP TOPUP! Mwen vle '+pack+
+ '. UID mwen: '+uid+
+ '. Tanpri voye pri a an HTG.';
+ window.open('https://wa.me/50955597246?text='+
+ encodeURIComponent(msg),'_blank');
+}
+function sendPayment(){
+ let nom=document.getElementById('nom').value.trim();
+ let tel=document.getElementById('tel').value.trim();
+ let metod=document.getElementById('metod').value;
+ let montan=document.getElementById('montan').value;
+ let transaction=document.getElementById('transaction').value.trim();
+ let detail=document.getElementById('detail').value;
 
- const nom=document.getElementById("nom").value;
- const tel=document.getElementById("tel").value;
- const metod=document.getElementById("metod").value;
- const montan=document.getElementById("montan").value;
- const transaction=document.getElementById("transaction").value;
- const deskripsyon=document.getElementById("deskripsyon").value;
+ if(!nom||!tel||!metod||!montan||!transaction){
+  alert('Tanpri ranpli tout enfòmasyon obligatwa yo.');
+  return;
+ }
 
- const mesaj=
- "BONJOU SENP PAYMENT PRO!%0A"+
- "Nouvo demann verifikasyon peman.%0A%0A"+
- "Non: "+encodeURIComponent(nom)+"%0A"+
- "Telefòn: "+encodeURIComponent(tel)+"%0A"+
- "Metòd: "+encodeURIComponent(metod)+"%0A"+
- "Montan: "+encodeURIComponent(montan)+" HTG%0A"+
- "Tranzaksyon: "+encodeURIComponent(transaction)+"%0A"+
- "Detay: "+encodeURIComponent(deskripsyon);
+ let msg='BONJOU SENP PAYMENT PRO!%0A'+
+ 'Demann verifikasyon peman.%0A%0A'+
+ 'Non: '+encodeURIComponent(nom)+'%0A'+
+ 'Telefòn: '+encodeURIComponent(tel)+'%0A'+
+ 'Metòd: '+encodeURIComponent(metod)+'%0A'+
+ 'Montan: '+encodeURIComponent(montan)+' HTG%0A'+
+ 'Tranzaksyon: '+encodeURIComponent(transaction)+'%0A'+
+ 'Detay: '+encodeURIComponent(detail)+'%0A'+
+ 'Tanpri verifye peman sa a.';
 
- window.open("https://wa.me/50955597146?text="+
- mesaj,"_blank");
-});
+ window.open('https://wa.me/50955597146?text='+msg,'_blank');
+}
 </script>
-
 </body>
 </html>
